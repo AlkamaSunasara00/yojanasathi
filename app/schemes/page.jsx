@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLanguage } from "../../context/LanguageContext";
 import { categories } from "../../lib/i18n";
@@ -19,7 +20,7 @@ function SchemesInner() {
 
   useEffect(() => {
     const preset = searchParams.get("category");
-    if (preset) setCategory(preset);
+    setCategory(categories.some(c => c.id === preset) ? preset : "all");
   }, [searchParams]);
 
   const filtered = useMemo(() => {
@@ -50,6 +51,8 @@ function SchemesInner() {
       <h1 className="font-display font-bold text-4xl sm:text-5xl text-ink">{t("navSchemes")}</h1>
       <p className="text-lg text-ink-soft mt-2">{t("allSchemesSub")}</p>
 
+      <Link href="/compare" className="mt-4 inline-flex min-h-12 items-center border-b-2 border-indigo font-semibold text-indigo">{lang === "gu" ? "યોજનાઓની સરખામણી" : "Compare two schemes"}</Link>
+
       <div className="mt-6 space-y-4 rounded-card border border-line bg-paper p-4 sm:p-5">
         <SearchBar value={query} onChange={setQuery} />
         <FilterChips options={categoryOptions} value={category} onChange={setCategory} />
@@ -65,8 +68,6 @@ function SchemesInner() {
           <EmptyState
             title={t("noResultsTitle")}
             body={t("noResultsHelp")}
-            actionLabel={t("clearFilters")}
-            actionHref="/schemes"
           />
           <button
             type="button"

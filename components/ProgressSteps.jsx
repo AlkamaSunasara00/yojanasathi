@@ -6,10 +6,14 @@ export default function ProgressSteps({ current, steps }) {
   const { t } = useLanguage();
   return (
     <div className="space-y-2">
-      <ol aria-label={`${t("step")} ${current + 1} / ${steps.length}`} className="flex items-center gap-2">
-        {steps.map((step, i) => <li key={i} className="flex-1" aria-current={i === current ? "step" : undefined}><span className={`block h-1.5 rounded-full transition-colors duration-200 ${i < current ? "bg-indigo" : i === current ? "bg-haldi" : "bg-line"}`} /></li>)}
+      <p className="font-semibold">{t("stepOf").replace("{current}", String(current + 1)).replace("{total}", String(steps.length))}</p>
+      <ol className="flex gap-2 lg:flex-col lg:gap-0">
+        {steps.map((step, i) => <li key={step.label} aria-current={i === current ? "step" : undefined} className="flex-1 lg:flex lg:items-center lg:gap-3 lg:py-3 lg:border-t lg:border-white/20">
+          <span className={`block h-1.5 lg:h-3 lg:w-3 ${i === current ? "bg-haldi" : i < current ? "bg-white" : "bg-white/30"}`} />
+          <span className="hidden lg:inline">{step.label}</span>
+        </li>)}
       </ol>
-      <p className="text-sm font-semibold text-ink">{t("stepOf").replace("{current}", String(current + 1)).replace("{total}", String(steps.length))}: {steps[current]?.label}</p>
+      <p className="lg:hidden">{steps[current]?.label}</p>
     </div>
   );
 }

@@ -14,7 +14,7 @@ module.exports = {
       brick: "var(--no)", "brick-tint": "var(--no-bg)", navy: "var(--indigo)", "navy-tint": "var(--tint)",
     },
     fontFamily: { display: ["var(--font-display)", "var(--font-body)", "sans-serif"], sans: ["var(--font-body)", '"Noto Sans Gujarati"', "system-ui", "sans-serif"] },
-    maxWidth: { shell: "75rem" }, borderRadius: { control: "12px", card: "16px" },
+    maxWidth: { shell: "75rem" }, borderRadius: { control: "4px", card: "4px" },
     boxShadow: { card: "none", lift: "none", raised: "var(--shadow-raised)" },
     screens: { sm: "480px", md: "768px", lg: "1024px", xl: "1280px", "2xl": "1536px" },
   } }, plugins: [],

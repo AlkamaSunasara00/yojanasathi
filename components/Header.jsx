@@ -35,11 +35,11 @@ export default function Header() {
       <div className="max-w-shell mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between gap-3 h-14 md:h-16">
           <Link href="/" className="shrink-0" aria-label="YojanaSathi home">
-            <span className="inline-flex items-center gap-2 font-display font-bold text-2xl leading-none text-white">
-              <span className="inline-flex w-9 h-9 items-center justify-center rounded-full border-2 border-haldi text-haldi" aria-hidden="true"><Check size={18} /></span>
+            <span className="inline-flex items-center gap-2 font-display font-bold text-lg sm:text-2xl leading-none text-white">
+              <span className="hidden sm:inline-flex w-9 h-9 items-center justify-center rounded-full border-2 border-haldi text-haldi" aria-hidden="true"><Check size={18} /></span>
               <span>YojanaSathi</span>
             </span>
-            <span className="block text-xs text-white/75 mt-1">{t("tagline")}</span>
+            <span className="hidden xl:block text-xs text-white/75 mt-1">{t("tagline")}</span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main">

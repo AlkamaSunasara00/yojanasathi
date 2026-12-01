@@ -1,5 +1,6 @@
-﻿"use client";
+"use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   GraduationCap,
@@ -58,34 +59,25 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-indigo-deep text-white">
-        <div className="absolute inset-0 bg-[url('/patterns/bandhani.svg')] opacity-10" aria-hidden="true" />
-        <div className="relative max-w-shell mx-auto px-4 sm:px-6 py-12 md:py-16 lg:py-20">
-          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-            <div>
-              <h1 className="font-display font-bold text-[clamp(2.25rem,1.2rem+4.5vw,4.5rem)] leading-tight text-white max-w-3xl">{t("heroTitle")}</h1>
-              <p className="text-lg sm:text-xl text-white/85 mt-5 max-w-2xl">{t("heroSub")}</p>
-              <div className="flex flex-col sm:flex-row gap-3 mt-7">
-                <Link href="/check" className="inline-flex items-center justify-center min-h-12 px-6 rounded-control bg-haldi text-indigo-deep font-semibold">{t("heroCta")}</Link>
-                <Link href="/schemes" className="inline-flex items-center justify-center min-h-12 px-6 rounded-control border border-white/60 text-white font-semibold hover:bg-white/10">{t("heroSecondary")}</Link>
-              </div>
-              <div className="flex flex-wrap gap-x-6 gap-y-2 mt-7 text-base text-white/85">
-                <span>{schemes.length} {t("schemesCount")}</span><span>{t("heroTrust2")}</span><span>English / ગુજરાતી</span>
-              </div>
+      <section className="max-w-shell mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+        <div className="grid overflow-hidden border-y-4 border-indigo-deep bg-paper lg:grid-cols-2">
+          <div className="p-5 sm:p-9 lg:py-12 self-center">
+            <p className="mb-5 border-l-4 border-haldi pl-3 font-semibold text-indigo">
+              {lang === "gu" ? "ગુજરાત અને કેન્દ્ર સરકારની યોજનાઓ" : "Gujarat & Central Government schemes"}
+            </p>
+            <h1 className="font-display text-[clamp(2.4rem,5vw,4.3rem)] leading-[1.12] font-bold text-indigo-deep">{t("heroTitle")}</h1>
+            <p className="mt-4 text-lg text-ink-soft">{t("heroSub")}</p>
+            <div className="flex flex-wrap items-center gap-4 mt-7">
+              <Link href="/check" className="inline-flex items-center min-h-12 px-5 bg-indigo text-white font-semibold hover:bg-indigo-deep">{t("heroCta")}</Link>
+              <Link href="/schemes" className="inline-flex items-center gap-2 min-h-12 text-indigo underline underline-offset-4">{t("heroSecondary")} <ArrowRight size={16} /></Link>
             </div>
-            <div className="rounded-card bg-paper p-4 sm:p-6 text-ink" aria-label="Example of how scheme results are sorted">
-              <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
-                <h2 className="font-display text-xl font-semibold">{lang === "gu" ? "પરિણામોનું ઉદાહરણ" : "A clearer way to check"}</h2>
-                <span className="text-sm text-ink-soft">{lang === "gu" ? "માત્ર ઉદાહરણ" : "Example only"}</span>
-              </div>
-              <div className="grid gap-3 md:grid-cols-3 mt-4">
-                {[
-                  { label: lang === "gu" ? "સંભવિત" : "Likely", cls: "bg-ok-bg text-ok-text border-ok", items: schemes.slice(0, 2) },
-                  { label: lang === "gu" ? "દસ્તાવેજો તપાસો" : "Check documents", cls: "bg-warn-bg text-warn-text border-warn", items: schemes.slice(2, 4) },
-                  { label: lang === "gu" ? "પાત્ર નથી" : "Not eligible", cls: "bg-no-bg text-no-text border-no", items: schemes.slice(4, 6) },
-                ].map((lane) => <div key={lane.label} className={`sort-lane min-w-0 border-t-4 ${lane.cls} p-3`}><h3 className="font-semibold text-sm">{lane.label}</h3><ul className="mt-2 space-y-2">{lane.items.map((s) => <li key={s.id} className="sort-chip break-words rounded-control border border-line bg-white px-3 py-2 text-sm leading-5 text-ink">{lang === "gu" ? s.nameGu : s.nameEn}</li>)}</ul></div>)}
-              </div>
-              <p className="sr-only">{schemes.slice(0, 6).map((s) => lang === "gu" ? s.nameGu : s.nameEn).join(", ")}</p>
+          </div>
+          <div className="relative flex flex-col">
+            <div className="relative min-h-52 flex-1">
+              <Image src="/hero-scheme-help.png" alt="" fill priority sizes="(min-width:1024px) 560px, 100vw" className="object-cover object-[65%_50%]" />
+            </div>
+            <div className="bg-indigo-deep text-white flex flex-wrap justify-between gap-2 px-5 py-3">
+              <span>{schemes.length} {t("schemesCount")}</span><span>English / ગુજરાતી</span>
             </div>
           </div>
         </div>

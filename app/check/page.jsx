@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
@@ -15,11 +15,8 @@ const STEP_LABELS = {
 
 const ANSWERS_KEY = "yojanasathi-answers-v1";
 
-export default function CheckPage() {
-  const { t, lang } = useLanguage();
-  const router = useRouter();
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState({
+const DRAFT_KEY = "yojanasathi-check-draft-v1";
+const EMPTY_ANSWERS = {
     who: "",
     age: "",
     gender: "",
@@ -31,7 +28,33 @@ export default function CheckPage() {
     category: "",
     land: null,
     special: [],
-  });
+  };
+
+export default function CheckPage() {
+  const { t, lang } = useLanguage();
+  const router = useRouter();
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState(EMPTY_ANSWERS);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY));
+      if (draft && Number.isInteger(draft.step) && draft.step >= 0 && draft.step < 5 &&
+          Object.entries(EMPTY_ANSWERS).every(([key, initial]) =>
+            Array.isArray(initial) ? Array.isArray(draft.answers?.[key]) && draft.answers[key].every(v => typeof v === "string")
+              : initial === null ? draft.answers?.land === null || typeof draft.answers?.land === "boolean"
+              : typeof draft.answers?.[key] === "string")) {
+        setAnswers(draft.answers);
+        setStep(draft.step);
+      }
+    } catch { /* Storage is optional. */ }
+    setReady(true);
+  }, []);
+  useEffect(() => {
+    if (!ready) return;
+    try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ step, answers })); }
+    catch { /* The checker also works without a draft. */ }
+  }, [ready, step, answers]);
   const [error, setError] = useState("");
 
   const labels = STEP_LABELS[lang] || STEP_LABELS.en;
@@ -78,6 +101,7 @@ export default function CheckPage() {
       const toSave = { ...answers, age: Number(answers.age) };
       try {
         window.sessionStorage.setItem(ANSWERS_KEY, JSON.stringify(toSave));
+        window.sessionStorage.removeItem(DRAFT_KEY);
       } catch (e) {
         // storage unavailable — results page will ask to retake
       }
@@ -102,15 +126,12 @@ export default function CheckPage() {
       <h1 className="font-display font-bold text-4xl sm:text-5xl text-ink">{t("checkTitle")}</h1>
       <p className="text-lg text-ink-soft mt-2">{t("checkSub")}</p>
 
-      <div className="mt-6">
+      <div className="mt-8 grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start">
+      <aside className="lg:sticky lg:top-24 bg-indigo-deep p-5 text-white">
         <ProgressSteps current={step} steps={steps} />
-      </div>
-
-      <p className="text-base text-ink-soft mt-6">
-        {t("stepOf").replace("{current}", String(step + 1)).replace("{total}", String(steps.length))}
-      </p>
-
-      <div key={step} className="check-step mt-4 max-w-4xl space-y-8 rounded-card border border-line bg-paper p-4 sm:p-6 md:p-8">
+      </aside>
+      <div className="min-w-0">
+      <div key={step} className="check-step space-y-8 border-t-4 border-indigo bg-paper p-4 sm:p-6 md:p-8">
         {step === 0 && (
           <>
             <fieldset>
@@ -283,7 +304,7 @@ export default function CheckPage() {
         )}
       </div>
 
-      {error ? <p className="text-base text-brick mt-6">{error}</p> : null}
+      {error ? <p role="alert" className="text-base text-brick mt-6">{error}</p> : null}
 
       <div className="flex items-center justify-between gap-3 mt-8 max-w-2xl">
         <button
@@ -307,6 +328,7 @@ export default function CheckPage() {
 
       <div className="mt-10 max-w-2xl">
         <DisclaimerStrip />
+      </div></div>
       </div>
     </div>
   );

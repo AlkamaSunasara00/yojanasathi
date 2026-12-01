@@ -18,7 +18,6 @@ export default function SchemeDetail({ scheme }) {
   const benefitDetail = lang === "gu" ? scheme.benefitDetailGu : scheme.benefitDetailEn;
   const description = lang === "gu" ? scheme.descriptionGu : scheme.descriptionEn;
   const eligibility = lang === "gu" ? scheme.eligibilityPointsGu : scheme.eligibilityPointsEn;
-  const documents = lang === "gu" ? scheme.documentsGu : scheme.documentsEn;
   const related = getSchemesByCategory(scheme.category)
     .filter((s) => s.id !== scheme.id)
     .slice(0, 3);
@@ -47,7 +46,8 @@ export default function SchemeDetail({ scheme }) {
         <p className="text-lg text-ink mt-3">{benefitDetail}</p>
         <p className="text-base text-ink-soft mt-3">{description}</p>
 
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <Link className="inline-flex min-h-12 items-center font-semibold text-indigo underline" href={`/compare?first=${scheme.id}`}>{lang === "gu" ? "બીજી યોજના સાથે સરખાવો" : "Compare with another scheme"}</Link>
           <SaveButton schemeId={scheme.id} />
         </div>
 
@@ -78,7 +78,7 @@ export default function SchemeDetail({ scheme }) {
               ))}
             </ul>
           </section>
-          <DocumentChecklist documents={documents} />
+          <DocumentChecklist key={scheme.id} scheme={scheme} />
           <DisclaimerStrip />
         </div>
         <aside className="space-y-4 lg:col-span-4 lg:sticky lg:top-24">
