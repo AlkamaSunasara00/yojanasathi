@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { paperTip } from "../lib/paperwork";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function DocumentChecklist({ scheme }) {
@@ -35,6 +36,7 @@ export default function DocumentChecklist({ scheme }) {
               <input type="checkbox" checked={checked.includes(scheme.documentsEn[i])} onChange={() => toggle(scheme.documentsEn[i])} className="size-5" />
               {doc}
             </label>
+            {paperTip(scheme.documentsEn[i], lang === "gu") && <p className="pb-3 pl-8 text-sm text-ink-soft">{paperTip(scheme.documentsEn[i], lang === "gu")}</p>}
           </li>
         ))}
       </ul>

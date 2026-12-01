@@ -35,9 +35,21 @@ export default function CheckPage() {
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState(EMPTY_ANSWERS);
+  const [editing, setEditing] = useState(false);
   const [ready, setReady] = useState(false);
   useEffect(() => {
     try {
+      const edit = new URLSearchParams(window.location.search).get("edit");
+      if (/^[0-4]$/.test(edit || "")) {
+        const previous = JSON.parse(sessionStorage.getItem(ANSWERS_KEY));
+        if (previous && Array.isArray(previous.special)) {
+          setEditing(true);
+          setAnswers({ ...EMPTY_ANSWERS, ...previous, age: String(previous.age) });
+          setStep(Number(edit));
+          setReady(true);
+          return;
+        }
+      }
       const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY));
       if (draft && Number.isInteger(draft.step) && draft.step >= 0 && draft.step < 5 &&
           Object.entries(EMPTY_ANSWERS).every(([key, initial]) =>
@@ -51,10 +63,10 @@ export default function CheckPage() {
     setReady(true);
   }, []);
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || editing) return;
     try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ step, answers })); }
     catch { /* The checker also works without a draft. */ }
-  }, [ready, step, answers]);
+  }, [ready, editing, step, answers]);
   const [error, setError] = useState("");
 
   const labels = STEP_LABELS[lang] || STEP_LABELS.en;
@@ -76,18 +88,18 @@ export default function CheckPage() {
     setError("");
   };
 
-  const stepValid = () => {
-    if (step === 0) {
+  const stepValid = (index = step) => {
+    if (index === 0) {
       const n = Number(answers.age);
       return answers.who && answers.age !== "" && n >= 0 && n <= 120 && answers.gender;
     }
-    if (step === 1) return answers.state && answers.occupation;
-    if (step === 2) {
+    if (index === 1) return answers.state && answers.occupation;
+    if (index === 2) {
       if (!answers.incomeBand || !answers.education) return false;
       if (needsCurrentClass && !answers.currentClass) return false;
       return true;
     }
-    if (step === 3) return answers.category && answers.land !== null;
+    if (index === 3) return answers.category && answers.land !== null;
     return answers.special.length > 0;
   };
 
@@ -96,12 +108,20 @@ export default function CheckPage() {
       setError(t("required"));
       return;
     }
-    if (step === steps.length - 1) {
+    if (editing || step === steps.length - 1) {
+      const missing = steps.findIndex((_, index) => !stepValid(index));
+      if (missing !== -1) {
+        setStep(missing);
+        setError(t("required"));
+        return;
+      }
       // The rule engine needs age as a number and land as a boolean.
       const toSave = { ...answers, age: Number(answers.age) };
       try {
-        window.sessionStorage.setItem(ANSWERS_KEY, JSON.stringify(toSave));
-        window.sessionStorage.removeItem(DRAFT_KEY);
+        const previous = sessionStorage.getItem(ANSWERS_KEY);
+        if (previous) sessionStorage.setItem("yojanasathi-previous-answers", previous);
+        sessionStorage.setItem(ANSWERS_KEY, JSON.stringify(toSave));
+        if (!editing) window.sessionStorage.removeItem(DRAFT_KEY);
       } catch (e) {
         // storage unavailable — results page will ask to retake
       }
@@ -321,7 +341,7 @@ export default function CheckPage() {
           onClick={onNext}
           className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg bg-leaf text-card text-base font-semibold hover:bg-leaf-dark transition-colors duration-150"
         >
-          {step === steps.length - 1 ? t("seeMySchemes") : t("next")}
+          {editing || step === steps.length - 1 ? t("seeMySchemes") : t("next")}
           <ArrowRight size={18} aria-hidden="true" />
         </button>
       </div>
