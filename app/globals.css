@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --salt: #F6F6F2; --paper: #FFFFFF; --indigo: #1B2A6B; --indigo-deep: #121C4A;
+  --haldi: #F4B400; --ink: #1E2330; --ink-soft: #4A5163; --line: #D9DAD3; --tint: #E8EBF7;
+  --ok: #17694A; --ok-bg: #E1F1E8; --ok-text: #0F4A33;
+  --warn: #B7791F; --warn-bg: #FFF0C9; --warn-text: #6B4500;
+  --no: #9B2F34; --no-bg: #FBE4E2; --no-text: #6E1D21;
+  --radius-control: 12px; --radius-card: 16px;
+  --shadow-raised: 0 8px 24px rgba(27, 42, 107, 0.14); --header-h: 64px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); background: var(--salt); color: var(--ink); }
+body { margin: 0; min-height: 100dvh; background: var(--salt); color: var(--ink); font-family: var(--font-body), "Noto Sans Gujarati", system-ui, sans-serif; font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+html[lang="gu"] body { line-height: 1.75; }
+h1,h2,h3 { text-wrap: balance; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+html[lang="gu"] .font-display { font-family: var(--font-body), "Noto Sans Gujarati", system-ui, sans-serif; font-weight: 700; }
+::selection { background: var(--haldi); color: var(--indigo-deep); }
+:focus-visible { outline: 3px solid var(--haldi); outline-offset: 2px; box-shadow: 0 0 0 2px var(--indigo-deep); }
+button,a { -webkit-tap-highlight-color: transparent; }
+main { width: 100%; }
+main > :first-child { animation: page-arrive 260ms cubic-bezier(.2,.8,.2,1) both; }
+main > div.max-w-shell { padding-top: 2rem; padding-bottom: 4rem; }
+input,select,textarea { accent-color: var(--indigo); }
+button, a { transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease; }
+.category-photo { transform: scale(1); transition: transform 420ms cubic-bezier(.2,.8,.2,1); }
+.faq-answer { animation: answer-arrive 180ms ease-out both; }
+.sort-chip { opacity: 0; transform: translateY(10px); animation: sort-in 380ms cubic-bezier(.2,.8,.2,1) both; }
+.sort-lane:nth-child(2) .sort-chip { animation-delay: 90ms; }
+.sort-lane:nth-child(3) .sort-chip { animation-delay: 180ms; }
+.sort-lane .sort-chip:nth-child(2) { animation-delay: 50ms; }
+.sort-lane:nth-child(2) .sort-chip:nth-child(2) { animation-delay: 140ms; }
+.sort-lane:nth-child(3) .sort-chip:nth-child(2) { animation-delay: 230ms; }
+.check-step { animation: step-arrive 220ms cubic-bezier(.2,.8,.2,1) both; }
+.mobile-sheet { animation: sheet-arrive 200ms ease-out both; transform-origin: top right; }
+.results-list > div { animation: result-arrive 240ms cubic-bezier(.2,.8,.2,1) both; }
+.results-list > div:nth-child(2) { animation-delay:40ms; }
+.results-list > div:nth-child(3) { animation-delay:80ms; }
+.results-list > div:nth-child(4) { animation-delay:120ms; }
+.results-list > div:nth-child(5) { animation-delay:160ms; }
+.results-list > div:nth-child(6) { animation-delay:200ms; }
+.results-list > div:nth-child(7) { animation-delay:240ms; }
+.results-list > div:nth-child(8) { animation-delay:280ms; }
+@media (hover:hover) {
+  .category-card:hover .category-photo { transform: scale(1.035); }
+  .scheme-card:hover { transform: translateY(-2px); }
+}
+@keyframes page-arrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes answer-arrive { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
+@keyframes sort-in { to { opacity:1; transform:translateY(0); } }
+@keyframes step-arrive { from { opacity:0; transform:translateX(12px); } to { opacity:1; transform:translateX(0); } }
+@keyframes sheet-arrive { from { opacity:0; transform:translateX(12px); } to { opacity:1; transform:translateX(0); } }
+@keyframes result-arrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@media (min-width:768px) { main > div.max-w-shell { padding-top: 3rem; padding-bottom: 4.5rem; } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; transform:none !important; } }
+@media print { header,footer,.no-print { display:none !important; } body { background:#fff; color:#000; } .print-only-block { display:block !important; } }

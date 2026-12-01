@@ -1,0 +1,60 @@
+// prisma/schema.prisma — Phase 2 database models for YojanaSathi.
+// Phase 1 runs WITHOUT a database: the app reads data/schemes.json.
+// Phase 2: point DATABASE_URL / DIRECT_URL at Supabase (PostgreSQL),
+// run `npx prisma migrate dev`, then `node prisma/seed.js`.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Scheme {
+  id               String   @id // slug, e.g. "mysy", "pm-kisan"
+  code             String   // e.g. "GJ-STU-01"
+  nameEn           String
+  nameGu           String
+  category         String   // students | farmers | women | health | business
+  level            String   // central | gujarat
+  benefitTextEn    String
+  benefitTextGu    String
+  benefitDetailEn  String
+  benefitDetailGu  String
+  descriptionEn    String
+  descriptionGu    String
+  eligibilityPointsEn String[]
+  eligibilityPointsGu String[]
+  documentsEn      String[]
+  documentsGu      String[]
+  officialUrl      String
+  sourceName       String
+  lastVerified     String?  // "2026-11-06" or null (unverified)
+  popular          Boolean  @default(false)
+  whyEn            String
+  whyGu            String
+  requiresVerification Boolean @default(false)
+  checkNoteEn      String
+  checkNoteGu      String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  rules            SchemeRule[]
+
+  @@map("schemes")
+}
+
+model SchemeRule {
+  id        String @id @default(cuid())
+  schemeId  String
+  scheme    Scheme @relation(fields: [schemeId], references: [id], onDelete: Cascade)
+  // Rule JSON, same shape as data/schemes.json rules[]:
+  // { field, operator, value, reasonEn, reasonGu }
+  // or nested { allOf: [...] } / { anyOf: [...] }
+  rule      Json
+  sortOrder Int    @default(0)
+
+  @@map("scheme_rules")
+}
