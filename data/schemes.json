@@ -1920,5 +1920,155 @@
     "requiresVerification": false,
     "checkNoteEn": "",
     "checkNoteGu": ""
+  },
+  {
+    "id": "pmjjby",
+    "code": "IN-HEA-07",
+    "category": "health",
+    "level": "central",
+    "officialUrl": "https://jansuraksha.gov.in/Files/PMJJBY/English/Rules.pdf",
+    "sourceName": "Jan Suraksha",
+    "lastVerified": "2026-12-01",
+    "popular": false,
+    "requiresVerification": true,
+    "rules": [
+      {
+        "field": "age",
+        "operator": "gte",
+        "value": 18,
+        "reasonEn": "Entry age is 18–50.",
+        "reasonGu": "જોડાવાની ઉંમર 18થી 50 વર્ષ છે."
+      },
+      {
+        "field": "age",
+        "operator": "lte",
+        "value": 50,
+        "reasonEn": "Entry age is 18–50.",
+        "reasonGu": "જોડાવાની ઉંમર 18થી 50 વર્ષ છે."
+      }
+    ],
+    "nameEn": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+    "benefitTextEn": "₹2 lakh life cover",
+    "benefitDetailEn": "The nominee can claim ₹2 lakh on the insured member’s death, subject to the policy terms.",
+    "descriptionEn": "Renewable life insurance through participating banks and post offices.",
+    "whyEn": "Confirm enrolment, premium and the initial waiting period with your bank or post office.",
+    "checkNoteEn": "Confirm enrolment, premium and the initial waiting period with your bank or post office.",
+    "documentsEn": [
+      "Account details",
+      "Enrolment and consent form"
+    ],
+    "eligibilityPointsEn": [
+      "Entry age is 18–50.",
+      "Use one participating account and consent to premium auto-debit."
+    ],
+    "nameGu": "પ્રધાનમંત્રી જીવન જ્યોતિ વીમા યોજના (PMJJBY)",
+    "benefitTextGu": "₹2 લાખનું જીવન વીમા કવચ",
+    "benefitDetailGu": "વીમાધારકનું અવસાન થાય ત્યારે પૉલિસીની શરતો મુજબ નોમિની ₹2 લાખનો દાવો કરી શકે છે.",
+    "descriptionGu": "ભાગ લેતી બેંકો અને પોસ્ટ ઑફિસો દ્વારા મળતો નવીનીકરણ કરી શકાય એવો જીવન વીમો.",
+    "whyGu": "નોંધણી, પ્રીમિયમ અને શરૂઆતના પ્રતીક્ષા સમય વિશે બેંક કે પોસ્ટ ઑફિસમાં ખાતરી કરો.",
+    "checkNoteGu": "નોંધણી, પ્રીમિયમ અને શરૂઆતના પ્રતીક્ષા સમય વિશે બેંક કે પોસ્ટ ઑફિસમાં ખાતરી કરો.",
+    "documentsGu": [
+      "ખાતાની વિગતો",
+      "નોંધણી અને સંમતિપત્ર"
+    ],
+    "eligibilityPointsGu": [
+      "જોડાવાની ઉંમર 18થી 50 વર્ષ છે.",
+      "ભાગ લેતી સંસ્થાનું એક ખાતું પસંદ કરો અને પ્રીમિયમ આપમેળે કપાવાની મંજૂરી આપો."
+    ]
+  },
+  {
+    "id": "pm-jan-dhan",
+    "code": "IN-BUS-07",
+    "category": "business",
+    "level": "central",
+    "officialUrl": "https://www.pmjdy.gov.in/scheme",
+    "sourceName": "Department of Financial Services",
+    "lastVerified": "2026-12-01",
+    "popular": false,
+    "requiresVerification": true,
+    "rules": [],
+    "nameEn": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+    "benefitTextEn": "Basic savings account with no minimum balance",
+    "benefitDetailEn": "The account earns interest and can receive direct benefit transfers.",
+    "descriptionEn": "People without a bank account can approach a bank branch or Bank Mitra outlet.",
+    "whyEn": "Ask the bank which identification it accepts and confirm your account status.",
+    "checkNoteEn": "Ask the bank which identification it accepts and confirm your account status.",
+    "documentsEn": [
+      "Identity details for the bank’s KYC process"
+    ],
+    "eligibilityPointsEn": [
+      "For people who do not already have a bank account."
+    ],
+    "nameGu": "પ્રધાનમંત્રી જન ધન યોજના (PMJDY)",
+    "benefitTextGu": "લઘુતમ બેલેન્સની શરત વિના બચત ખાતું",
+    "benefitDetailGu": "ખાતાની થાપણ પર વ્યાજ મળે છે અને સરકારી લાભ સીધા ખાતામાં મેળવી શકાય છે.",
+    "descriptionGu": "બેંક ખાતું ન ધરાવતા લોકો બેંક શાખા કે બેંક મિત્રનો સંપર્ક કરી શકે છે.",
+    "whyGu": "બેંક કયો ઓળખ પુરાવો સ્વીકારે છે અને તમારા નામે ખાતું છે કે કેમ તેની ખાતરી કરો.",
+    "checkNoteGu": "બેંક કયો ઓળખ પુરાવો સ્વીકારે છે અને તમારા નામે ખાતું છે કે કેમ તેની ખાતરી કરો.",
+    "documentsGu": [
+      "બેંકની KYC પ્રક્રિયા માટે ઓળખની વિગતો"
+    ],
+    "eligibilityPointsGu": [
+      "અગાઉથી બેંક ખાતું ન ધરાવતા લોકો માટે."
+    ]
+  },
+  {
+    "id": "pm-shram-yogi",
+    "code": "IN-BUS-08",
+    "category": "business",
+    "level": "central",
+    "officialUrl": "https://labour.gov.in/sites/default/files/pmsym.pdf",
+    "sourceName": "Ministry of Labour & Employment",
+    "lastVerified": "2026-12-01",
+    "popular": false,
+    "requiresVerification": true,
+    "rules": [
+      {
+        "field": "age",
+        "operator": "gte",
+        "value": 18,
+        "reasonEn": "Entry age is 18–40.",
+        "reasonGu": "જોડાવાની ઉંમર 18થી 40 વર્ષ છે."
+      },
+      {
+        "field": "age",
+        "operator": "lte",
+        "value": 40,
+        "reasonEn": "Entry age is 18–40.",
+        "reasonGu": "જોડાવાની ઉંમર 18થી 40 વર્ષ છે."
+      }
+    ],
+    "nameEn": "Pradhan Mantri Shram Yogi Maan-dhan (PM-SYM)",
+    "benefitTextEn": "₹3,000 monthly pension from age 60",
+    "benefitDetailEn": "Members contribute until age 60. The central government matches their contribution.",
+    "descriptionEn": "A contributory pension for eligible workers in the unorganised sector.",
+    "whyEn": "Confirm your individual monthly income and check EPFO, ESIC and NPS membership exclusions.",
+    "checkNoteEn": "Confirm your individual monthly income and check EPFO, ESIC and NPS membership exclusions.",
+    "documentsEn": [
+      "Aadhaar",
+      "Savings account details and IFSC",
+      "Mobile number"
+    ],
+    "eligibilityPointsEn": [
+      "Entry age is 18–40.",
+      "Unorganised worker earning ₹15,000 or less per month.",
+      "Income-tax payers and members of excluded pension or social insurance schemes cannot enrol."
+    ],
+    "nameGu": "પ્રધાનમંત્રી શ્રમ યોગી માનધન (PM-SYM)",
+    "benefitTextGu": "60 વર્ષની ઉંમરથી દર મહિને ₹3,000 પેન્શન",
+    "benefitDetailGu": "સભ્ય 60 વર્ષની ઉંમર સુધી ફાળો આપે છે. કેન્દ્ર સરકાર એટલો જ ફાળો આપે છે.",
+    "descriptionGu": "અસંગઠિત ક્ષેત્રના પાત્ર કામદારો માટે અંશદાયી પેન્શન યોજના.",
+    "whyGu": "તમારી વ્યક્તિગત માસિક આવક તથા EPFO, ESIC અને NPS સભ્યપદ સંબંધિત શરતો ચકાસો.",
+    "checkNoteGu": "તમારી વ્યક્તિગત માસિક આવક તથા EPFO, ESIC અને NPS સભ્યપદ સંબંધિત શરતો ચકાસો.",
+    "documentsGu": [
+      "આધાર",
+      "બચત ખાતાની વિગતો અને IFSC",
+      "મોબાઇલ નંબર"
+    ],
+    "eligibilityPointsGu": [
+      "જોડાવાની ઉંમર 18થી 40 વર્ષ છે.",
+      "માસિક આવક ₹15,000 કે તેથી ઓછી ધરાવતા અસંગઠિત કામદાર.",
+      "આવકવેરો ભરતા લોકો તથા બાકાત રખાયેલી પેન્શન કે સામાજિક વીમા યોજનાઓના સભ્યો જોડાઈ શકતા નથી."
+    ]
   }
 ]
