@@ -6,6 +6,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { getSchemesByCategory } from "../lib/schemes";
 import LevelBadge from "./LevelBadge";
 import SaveButton from "./SaveButton";
+import ApplicationForms from "./ApplicationForms";
 import DocumentChecklist from "./DocumentChecklist";
 import OfficialSourceBox from "./OfficialSourceBox";
 import DisclaimerStrip from "./DisclaimerStrip";
@@ -78,6 +79,7 @@ export default function SchemeDetail({ scheme }) {
               ))}
             </ul>
           </section>
+          <ApplicationForms scheme={scheme} gu={lang === "gu"} />
           <DocumentChecklist key={scheme.id} scheme={scheme} />
           <DisclaimerStrip />
         </div>

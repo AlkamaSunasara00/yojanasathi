@@ -1202,29 +1202,12 @@
     "sourceName": "National Health Authority",
     "lastVerified": null,
     "popular": true,
-    "whyEn": "You are 70 or above, or your family income is low.",
-    "whyGu": "તમારી ઉંમર 70 કે તેથી વધુ છે, અથવા તમારા પરિવારની આવક ઓછી છે.",
-    "rules": [
-      {
-        "anyOf": [
-          {
-            "field": "age",
-            "operator": "gte",
-            "value": 70
-          },
-          {
-            "field": "incomeMax",
-            "operator": "lte",
-            "value": 250000
-          }
-        ],
-        "reasonEn": "PM-JAY is for SECC / NFSA families, or for all senior citizens aged 70 and above.",
-        "reasonGu": "PM-JAY SECC / NFSA પરિવારો માટે છે, અથવા 70 વર્ષ કે તેથી વધુ ઉંમરના તમામ વડીલો માટે છે."
-      }
-    ],
-    "requiresVerification": false,
-    "checkNoteEn": "",
-    "checkNoteGu": ""
+    "whyEn": "Verify the household beneficiary record or the age-70-plus enrolment route on the NHA portal. Household income alone cannot establish beneficiary status.",
+    "whyGu": "NHA પોર્ટલમાં પરિવારનો લાભાર્થી રેકોર્ડ અથવા 70 વર્ષ કે તેથી વધુ ઉંમરની નોંધણી પ્રક્રિયા તપાસો. માત્ર આવકથી પાત્રતા નક્કી થતી નથી.",
+    "rules": [],
+    "requiresVerification": true,
+    "checkNoteEn": "Verify the household beneficiary record or the age-70-plus enrolment route on the NHA portal. Household income alone cannot establish beneficiary status.",
+    "checkNoteGu": "NHA પોર્ટલમાં પરિવારનો લાભાર્થી રેકોર્ડ અથવા 70 વર્ષ કે તેથી વધુ ઉંમરની નોંધણી પ્રક્રિયા તપાસો. માત્ર આવકથી પાત્રતા નક્કી થતી નથી."
   },
   {
     "id": "janani-suraksha",
@@ -1673,10 +1656,10 @@
     "nameGu": "પીએમ સ્વનિધિ",
     "category": "business",
     "level": "central",
-    "benefitTextEn": "Working capital loan ₹10,000+",
-    "benefitTextGu": "₹10,000+ કાર્યકારી મૂડી લોન",
-    "benefitDetailEn": "Working-capital loan to street vendors, starting at ₹10,000 and rising to ₹80,000 in stages on timely repayment, with interest subsidy and cashback on digital payments.",
-    "benefitDetailGu": "લારી-ગલ્લાવાળાઓને કાર્યકારી મૂડી લોન, ₹10,000થી શરૂ થઈ સમયસર ચુકવણી પર તબક્કાવાર ₹80,000 સુધી, વ્યાજ સબસિડી અને ડિજિટલ ચુકવણી પર કેશબેક સાથે.",
+    "benefitTextEn": "Working-capital loans in three stages",
+    "benefitTextGu": "ત્રણ તબક્કામાં કાર્યકારી મૂડીની લોન",
+    "benefitDetailEn": "Successive loan tranches are up to ₹15,000, ₹25,000 and ₹50,000. Later tranches depend on repayment and lender checks.",
+    "benefitDetailGu": "ક્રમશઃ ₹15,000, ₹25,000 અને ₹50,000 સુધીની લોન મળે છે. આગળનો તબક્કો ચુકવણી અને બેંકની ચકાસણી પર આધારિત છે.",
     "descriptionEn": "A Central Government scheme that gives street vendors a small working-capital loan so they can restart or grow their vending business.",
     "descriptionGu": "કેન્દ્ર સરકારની યોજના જે લારી-ગલ્લાવાળાઓને તેમનો ધંધો ફરી શરૂ કરવા કે વધારવા માટે નાની કાર્યકારી મૂડી લોન આપે છે.",
     "eligibilityPointsEn": [
@@ -1693,13 +1676,15 @@
       "Aadhaar Card",
       "Bank Passbook",
       "Passport-size Photo",
-      "Mobile Number linked to Aadhaar"
+      "Mobile Number linked to Aadhaar",
+      "Valid Letter of Recommendation or Certificate of Vending"
     ],
     "documentsGu": [
       "આધાર કાર્ડ",
       "બેંક પાસબુક",
       "પાસપોર્ટ સાઇઝ ફોટો",
-      "આધાર સાથે જોડાયેલ મોબાઇલ નંબર"
+      "આધાર સાથે જોડાયેલ મોબાઇલ નંબર",
+      "માન્ય ભલામણપત્ર અથવા વેન્ડિંગ પ્રમાણપત્ર"
     ],
     "officialUrl": "https://pmsvanidhi.mohua.gov.in",
     "sourceName": "PM SVANidhi Portal",
@@ -1754,13 +1739,15 @@
       "Aadhaar Card",
       "Bank Passbook",
       "Passport-size Photo",
-      "Mobile Number linked to Aadhaar"
+      "Mobile Number linked to Aadhaar",
+      "Project report"
     ],
     "documentsGu": [
       "આધાર કાર્ડ",
       "બેંક પાસબુક",
       "પાસપોર્ટ સાઇઝ ફોટો",
-      "આધાર સાથે જોડાયેલ મોબાઇલ નંબર"
+      "આધાર સાથે જોડાયેલ મોબાઇલ નંબર",
+      "પ્રોજેક્ટ રિપોર્ટ"
     ],
     "officialUrl": "https://www.kviconline.gov.in",
     "sourceName": "KVIC Portal",
@@ -1954,8 +1941,7 @@
     "whyEn": "Confirm enrolment, premium and the initial waiting period with your bank or post office.",
     "checkNoteEn": "Confirm enrolment, premium and the initial waiting period with your bank or post office.",
     "documentsEn": [
-      "Account details",
-      "Enrolment and consent form"
+      "Account details"
     ],
     "eligibilityPointsEn": [
       "Entry age is 18–50.",
@@ -1968,8 +1954,7 @@
     "whyGu": "નોંધણી, પ્રીમિયમ અને શરૂઆતના પ્રતીક્ષા સમય વિશે બેંક કે પોસ્ટ ઑફિસમાં ખાતરી કરો.",
     "checkNoteGu": "નોંધણી, પ્રીમિયમ અને શરૂઆતના પ્રતીક્ષા સમય વિશે બેંક કે પોસ્ટ ઑફિસમાં ખાતરી કરો.",
     "documentsGu": [
-      "ખાતાની વિગતો",
-      "નોંધણી અને સંમતિપત્ર"
+      "ખાતાની વિગતો"
     ],
     "eligibilityPointsGu": [
       "જોડાવાની ઉંમર 18થી 50 વર્ષ છે.",

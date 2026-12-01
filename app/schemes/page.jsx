@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLanguage } from "../../context/LanguageContext";
 import { categories } from "../../lib/i18n";
-import { getAllSchemes, searchSchemes, sortSchemes } from "../../lib/schemes";
+import { getAllSchemes, guidedSearches, searchSchemes, sortSchemes } from "../../lib/schemes";
 import SearchBar from "../../components/SearchBar";
 import FilterChips from "../../components/FilterChips";
 import SchemeCard from "../../components/SchemeCard";
@@ -57,6 +57,7 @@ function SchemesInner() {
 
       <div className="mt-6 space-y-4 rounded-card border border-line bg-paper p-4 sm:p-5">
         <SearchBar value={query} onChange={setQuery} />
+        <div className="flex flex-wrap gap-2" aria-label={lang === "gu" ? "જરૂરિયાત મુજબ શોધ" : "Search by need"}>{guidedSearches.map(g => <button key={g.en} onClick={() => { setQuery(g[lang]); setCategory("all"); setLevel("all"); }} className="border-b border-indigo px-2 py-2 text-indigo">{g[lang]}</button>)}</div>
         <FilterChips options={categoryOptions} value={category} onChange={setCategory} />
         <FilterChips options={levelOptions} value={level} onChange={setLevel} />
       </div>
